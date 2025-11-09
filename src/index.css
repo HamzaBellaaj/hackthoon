@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* App background: nuanced blue -> violet gradient with soft radial accents
+	 Keeps foreground elements readable by placing subtle, low-opacity highlights
+	 behind content. Content should sit above this (use z-index on containers).
+*/
+.app-background {
+	position: relative;
+	background: linear-gradient(135deg, #071A3A 0%, #0F4BD8 30%, #7C3AED 65%, #5B21B6 100%);
+	background-attachment: fixed;
+	/* fallback color for old browsers */
+	color-scheme: dark;
+}
+
+.app-background::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	/* two very soft radial highlights to add nuance between blue and violet */
+	background-image: radial-gradient(ellipse at 10% 20%, rgba(59,130,246,0.06), transparent 18%),
+										radial-gradient(ellipse at 90% 80%, rgba(124,58,237,0.06), transparent 18%);
+	pointer-events: none;
+	z-index: 0;
+}
+
+/* Ensure main content sits above the visual background layer */
+.app-background > * { position: relative; z-index: 1; }
+
+/* Ensure the page root never shows a white background: apply the same
+	 blue -> violet gradient to html, body and the React root element. This
+	 guarantees the background is consistent even before React mounts. */
+html, body, #root {
+	height: 100%;
+	margin: 0;
+	background: linear-gradient(135deg, #071A3A 0%, #0F4BD8 30%, #7C3AED 65%, #5B21B6 100%);
+	background-attachment: fixed;
+	color-scheme: dark;
+}
+
+
